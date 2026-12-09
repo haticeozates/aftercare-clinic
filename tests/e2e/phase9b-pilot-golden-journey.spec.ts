@@ -10,7 +10,7 @@ const demoOwner = "demo-owner@example.test";
 const demoStaff = "demo-staff@example.test";
 const demoPlanId = "00000000-0000-4000-8000-00000000da01";
 const demoDayToday = "00000000-0000-4000-8000-00000000da11";
-const demoNoticeTitle = "Temsili bilgilendirme v1";
+const demoNoticeTitle = "Bakım bilgilendirme formu v1";
 
 async function login(page: Page, email: string) {
   await page.goto("/login");
@@ -89,7 +89,7 @@ test.describe("Phase 9B - pilot golden journey", () => {
     await page.reload();
     await expect(page.getByRole("heading", { name: "Fotoğraf talebi oluştur" })).toBeVisible();
 
-    let uploadTargetLabel = "Temsili demo fotoğraf talebi";
+    let uploadTargetLabel = "Bakım alanı fotoğrafı";
     const daySelect = page.locator("#carePlanDayId");
     if ((await daySelect.count()) > 0) {
       const todayOptionAvailable = await daySelect.locator(`option[value="${demoDayToday}"]`).count();
@@ -119,8 +119,8 @@ test.describe("Phase 9B - pilot golden journey", () => {
     if ((await checkInHeading.count()) > 0) {
       const alreadySubmitted = page.getByText("Bugün için bildiriminiz kaydedildi.");
       if ((await alreadySubmitted.count()) === 0) {
-        await page.getByLabel("Klinik değerlendirmesi için temsili durum").check();
-        await page.getByLabel("Klinik değerlendirmesi için temsili durum şiddet seçimi").selectOption("3");
+        await page.getByLabel("Bakım alanında bir değişiklik fark ettim").check();
+        await page.getByLabel("Bakım alanında bir değişiklik fark ettim şiddet seçimi").selectOption("3");
         await page.getByRole("button", { name: "Kliniğe gönder" }).click();
         await expect(page.getByText("Bildiriminiz kliniğinizin değerlendirmesi için kaydedildi.")).toBeVisible();
       } else {
@@ -148,7 +148,7 @@ test.describe("Phase 9B - pilot golden journey", () => {
 
     await page.getByRole("button", { name: `${demoNoticeTitle} belgesini görüntüle` }).click();
     const noticeDialog = page.getByRole("dialog");
-    await expect(noticeDialog).toContainText("Temsili bilgilendirme metni");
+    await expect(noticeDialog).toContainText("Bu metin demo amaçlıdır");
     const acknowledgeButton = noticeDialog.getByRole("button", { name: "Okudum / Görüntüledim" });
     if (await acknowledgeButton.isEnabled()) {
       await acknowledgeButton.click();

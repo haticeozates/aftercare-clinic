@@ -75,7 +75,7 @@ test.describe("Phase 9B - Demo readiness smoke", () => {
     await expect(page.getByRole("heading", { name: "Plan özeti" })).toBeVisible();
     await expect(page.getByText("Synthetic Demo Client")).toBeVisible();
     await expect(page.getByText("Demo Procedure One")).toBeVisible();
-    await expect(page.getByText("Temsili demo fotoğraf talebi")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Bakım alanı fotoğrafı" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Fotoğraf talebi oluştur" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Güvenli bağlantı oluştur" })).toBeVisible();
 

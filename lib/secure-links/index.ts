@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { isHostedAppEnv } from "@/lib/env";
+import { resolvePublicOrigin } from "@/lib/public-site/seo";
 import type { AppEnv } from "@/lib/types";
 
 export function createSecureToken() {
@@ -12,6 +13,24 @@ export function hashSecureToken(token: string, pepper: string) {
 
 export function buildCareTokenPath(token: string) {
   return `/care/t/${encodeURIComponent(token)}`;
+}
+
+/**
+ * Trusted public origin for clinic-visible portal links. Only server-side
+ * configuration is used; request headers (Host, X-Forwarded-*) are never trusted.
+ */
+export function resolveTrustedLinkOrigin(env: Record<string, string | undefined>) {
+  for (const raw of [env.AFTERCARE_PUBLIC_SITE_URL, env.PHASE11_APP_ORIGIN]) {
+    const origin = resolvePublicOrigin(raw);
+    if (origin) return origin;
+  }
+  return null;
+}
+
+/** Full URL when a trusted origin exists, otherwise the relative path. */
+export function buildCareLinkUrl(token: string, origin: string | null) {
+  const path = buildCareTokenPath(token);
+  return origin ? new URL(path, origin).toString() : path;
 }
 
 export function maskTokenPrefix(prefix: string | null | undefined) {

@@ -132,7 +132,7 @@ values (
   'Demo Procedure One',
   'demo procedure one',
   'Demo',
-  'Klinik tarafından yapılandırılacak temsili işlem kaydı',
+  'Cilt bakımı sonrası takip işlemi',
   '00000000-0000-4000-8000-00000000d911'
 )
 on conflict (id) do nothing;
@@ -182,16 +182,16 @@ begin
         '00000000-0000-4000-8000-00000000d981',
         '00000000-0000-4000-8000-00000000d901',
         '00000000-0000-4000-8000-00000000d971',
-        'Klinik tarafından yapılandırılmış temsili günlük görev',
-        'Merkez tarafından belirlenecek takip adımı',
+        'Günlük bakım adımı',
+        'Kliniğinizin bu gün için belirlediği adımı tamamladığınızda işaretleyin.',
         'do', true, 1
       ),
       (
         '00000000-0000-4000-8000-00000000d982',
         '00000000-0000-4000-8000-00000000d901',
         '00000000-0000-4000-8000-00000000d972',
-        'Klinik tarafından yapılandırılmış temsili ikinci gün görevi',
-        'Merkez tarafından belirlenecek takip adımı',
+        'İkinci gün bakım adımı',
+        'Kliniğinizin bu gün için belirlediği adımı tamamladığınızda işaretleyin.',
         'do', true, 1
       );
 
@@ -202,8 +202,8 @@ begin
       '00000000-0000-4000-8000-00000000d991',
       '00000000-0000-4000-8000-00000000d901',
       '00000000-0000-4000-8000-00000000d961',
-      'Klinik değerlendirmesi için temsili durum',
-      'klinik değerlendirmesi için temsili durum',
+      'Bakım alanında bir değişiklik fark ettim',
+      'bakım alanında bir değişiklik fark ettim',
       true,
       1
     );
@@ -219,7 +219,7 @@ begin
       'severity_threshold',
       'medium',
       '{"threshold":4}',
-      'Temsili takip uyarısı'
+      'Takip uyarısı'
     );
   end if;
 
@@ -282,8 +282,8 @@ values (
   '00000000-0000-4000-8000-00000000d901',
   '00000000-0000-4000-8000-00000000da11',
   '00000000-0000-4000-8000-00000000d981',
-  'Klinik tarafından yapılandırılmış temsili günlük görev',
-  'Merkez tarafından belirlenecek takip adımı',
+  'Günlük bakım adımı',
+  'Kliniğinizin bu gün için belirlediği adımı tamamladığınızda işaretleyin.',
   'do', true, 1, 'completed', now()
 )
 on conflict (id) do update set
@@ -299,8 +299,8 @@ values (
   '00000000-0000-4000-8000-00000000d901',
   '00000000-0000-4000-8000-00000000da12',
   '00000000-0000-4000-8000-00000000d982',
-  'Klinik tarafından yapılandırılmış temsili ikinci gün görevi',
-  'Merkez tarafından belirlenecek takip adımı',
+  'İkinci gün bakım adımı',
+  'Kliniğinizin bu gün için belirlediği adımı tamamladığınızda işaretleyin.',
   'do', true, 1, 'pending', null
 )
 on conflict (id) do nothing;
@@ -321,7 +321,7 @@ values (
   '00000000-0000-4000-8000-00000000d901',
   '00000000-0000-4000-8000-00000000da01',
   '00000000-0000-4000-8000-00000000da11',
-  'Temsili demo fotoğraf talebi',
+  'Bakım alanı fotoğrafı',
   false,
   'active',
   '00000000-0000-4000-8000-00000000d911'
@@ -335,7 +335,7 @@ values (
   '00000000-0000-4000-8000-00000000da41',
   '00000000-0000-4000-8000-00000000d901',
   'demo-notice',
-  'Temsili bilgilendirme belgesi',
+  'Bakım bilgilendirme formu',
   'notice',
   'demo_notice',
   'active',
@@ -353,8 +353,8 @@ values (
   '00000000-0000-4000-8000-00000000da41',
   1,
   'published',
-  'Temsili bilgilendirme v1',
-  'Temsili bilgilendirme metni — yalnızca yerel demo kullanımı içindir. Gerçek hukuki metin değildir.',
+  'Bakım bilgilendirme formu v1',
+  'Bu metin demo amaçlıdır ve gerçek bir hukuki belge değildir.',
   'Bu belge gerçek bir hukuki metin değildir.',
   now(),
   '00000000-0000-4000-8000-00000000d911',

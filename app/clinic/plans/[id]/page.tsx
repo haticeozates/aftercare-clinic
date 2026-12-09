@@ -25,11 +25,13 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
         <Badge variant={statusBadgeVariant(plan.status)}>{planStatusLabel(plan.status)}</Badge>
       </div>
 
-      <div className="panel stack">
+      <div className="panel stack plan-info-card">
         <h2>Plan bilgileri</h2>
-        <p>Başlangıç: {formatDisplayDate(plan.startDate)}</p>
-        <p>Bitiş: {formatDisplayDate(plan.endDate)}</p>
-        <p>Kontrol tarihi: {formatDisplayDate(plan.controlDate)}</p>
+        <dl className="plan-info-list">
+          <div><dt>Başlangıç</dt><dd>{formatDisplayDate(plan.startDate)}</dd></div>
+          <div><dt>Bitiş</dt><dd>{formatDisplayDate(plan.endDate)}</dd></div>
+          <div><dt>Kontrol tarihi</dt><dd>{formatDisplayDate(plan.controlDate)}</dd></div>
+        </dl>
         <Link href={`/clinic/appointments/new?plan=${plan.id}`}>Kontrol randevusu oluştur</Link>
         {canStop ? <StopPlanDialog planId={plan.id} clientName={plan.clientName} /> : null}
       </div>

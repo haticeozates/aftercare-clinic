@@ -1,6 +1,7 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { redirect, unstable_rethrow } from "next/navigation";
+import { toSafeUserFeedbackMessage } from "@/lib/ui/feedback-contracts";
 import {
   addAlertRuleToDraft,
   addDayToDraft,
@@ -23,7 +24,11 @@ export async function createTemplateFormAction(
   try {
     result = await insertTemplateFromForm(formData);
   } catch (error) {
-    return { error: error instanceof Error ? error.message : "Bakım şablonu oluşturulamadı." };
+    // Permission guards redirect by throwing; never turn that into a form message.
+    unstable_rethrow(error);
+    return {
+      error: toSafeUserFeedbackMessage(error instanceof Error ? error.message : undefined, "Bakım şablonu oluşturulamadı.")
+    };
   }
 
   redirect(`/clinic/templates/${result.templateId}/draft`);
@@ -41,6 +46,7 @@ export async function addDayAction(
     await addDayToDraft(formData);
     return {};
   } catch (error) {
+    unstable_rethrow(error);
     return { error: error instanceof Error ? error.message : "Gün eklenemedi." };
   }
 }
@@ -53,6 +59,7 @@ export async function addTaskAction(
     await addTaskToDraft(formData);
     return {};
   } catch (error) {
+    unstable_rethrow(error);
     return { error: error instanceof Error ? error.message : "Görev eklenemedi." };
   }
 }
@@ -65,6 +72,7 @@ export async function addSymptomOptionAction(
     await addSymptomOptionToDraft(formData);
     return {};
   } catch (error) {
+    unstable_rethrow(error);
     return { error: error instanceof Error ? error.message : "Belirti seçeneği eklenemedi." };
   }
 }
@@ -77,6 +85,7 @@ export async function addAlertRuleAction(
     await addAlertRuleToDraft(formData);
     return {};
   } catch (error) {
+    unstable_rethrow(error);
     return { error: error instanceof Error ? error.message : "Takip kuralı eklenemedi." };
   }
 }
@@ -89,6 +98,7 @@ export async function publishDraftFormAction(
   try {
     result = await publishDraftVersion(String(formData.get("versionId") ?? ""));
   } catch (error) {
+    unstable_rethrow(error);
     return { error: error instanceof Error ? error.message : "Taslak yayına alınamadı." };
   }
 

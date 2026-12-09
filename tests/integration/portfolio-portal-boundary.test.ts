@@ -3,12 +3,14 @@ import { createLinkAction } from "@/lib/secure-links/actions";
 import { createPortalSessionFromToken } from "@/lib/secure-links/service";
 import { getPortalPlan } from "@/lib/portal/service";
 
-const { adminRpc, staffRpc, getCookie } = vi.hoisted(() => ({
+const { adminRpc, staffRpc, getCookie, revalidatePath } = vi.hoisted(() => ({
+  revalidatePath: vi.fn(),
   adminRpc: vi.fn(),
   staffRpc: vi.fn(),
   getCookie: vi.fn()
 }));
 
+vi.mock("next/cache", () => ({ revalidatePath }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: getCookie }) }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminSupabaseClient: () => ({ rpc: adminRpc }) }));
 vi.mock("@/lib/supabase/server", () => ({ createServerSupabaseClient: () => ({ rpc: staffRpc }) }));
@@ -34,7 +36,8 @@ it("creates clinic links with the staff client and ignores caller expiry", async
   const state = await createLinkAction({}, form);
 
   expect(state.linkId).toBe("test-link-id");
-  expect(state.link).toMatch(/^\/care\/t\/[A-Za-z0-9_-]{43}$/);
+  expect(state.link).toMatch(/^(https?:\/\/[^/]+)?\/care\/t\/[A-Za-z0-9_-]{43}$/);
+  expect(revalidatePath).toHaveBeenCalledWith("/clinic/plans/test-plan-id");
   expect(staffRpc).toHaveBeenCalledExactlyOnceWith("create_secure_link_for_plan", {
     target_plan_id: "test-plan-id",
     target_token_hash: expect.stringMatching(/^[a-f0-9]{64}$/),

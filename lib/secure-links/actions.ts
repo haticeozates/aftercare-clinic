@@ -11,7 +11,9 @@ export async function createLinkAction(
   formData: FormData
 ): Promise<{ link?: string; linkId?: string; error?: string }> {
   try {
-    const link = await createOrRotateSecureLink(String(formData.get("planId") ?? ""));
+    const planId = String(formData.get("planId") ?? "");
+    const link = await createOrRotateSecureLink(planId);
+    revalidatePath(`/clinic/plans/${planId}`);
     return { link: link.link, linkId: link.id };
   } catch (error) {
     const message = error instanceof Error ? error.message : undefined;

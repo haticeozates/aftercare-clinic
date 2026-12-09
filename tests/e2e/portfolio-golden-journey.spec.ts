@@ -118,7 +118,7 @@ test("portfolio journey performs every required step on a new synthetic plan", a
     await page.goto(planPath);
     await page.getByRole("button", { name: "Güvenli bağlantı oluştur" }).click();
     const link = page.getByTestId("plain-secure-link");
-    await expect(link).toHaveText(/^\/care\/t\//);
+    await expect(link).toHaveText(/\/care\/t\//);
     return (await link.innerText()).trim();
   });
 

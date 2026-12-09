@@ -1,9 +1,11 @@
+import { requireOrganizationPermission } from "@/lib/auth/server";
 import { listActiveProcedureOptions } from "@/lib/templates/service";
 import { TemplateForm } from "./template-form";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewTemplatePage() {
+  await requireOrganizationPermission("template.create");
   const procedures = await listActiveProcedureOptions();
 
   return (

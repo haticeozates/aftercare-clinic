@@ -86,7 +86,8 @@
     "test:e2e:phase15": "playwright test tests/e2e/phase15-analytics.spec.ts --project=chromium",
     "test:e2e:phase13": "playwright test tests/e2e/phase13-notifications.spec.ts --project=chromium",
     "notifications:worker": "node scripts/run-notification-worker.mjs",
-    "test:e2e:phase12": "playwright test tests/e2e/phase12-appointments.spec.ts --project=chromium"
+    "test:e2e:phase12": "playwright test tests/e2e/phase12-appointments.spec.ts --project=chromium",
+    "demo:refresh-dates": "node scripts/refresh-demo-dates.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",

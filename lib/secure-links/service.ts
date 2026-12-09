@@ -8,7 +8,8 @@ import { hasPermission } from "@/lib/authorization";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import {
-  buildCareTokenPath,
+  buildCareLinkUrl,
+  resolveTrustedLinkOrigin,
   createSecureToken,
   hashSecureToken,
   mapSecureLinkDatabaseError,
@@ -37,7 +38,7 @@ export async function createOrRotateSecureLink(planId: string) {
 
   return {
     id: String(data),
-    link: buildCareTokenPath(token)
+    link: buildCareLinkUrl(token, resolveTrustedLinkOrigin(process.env))
   };
 }
 
